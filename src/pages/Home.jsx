@@ -1,4 +1,8 @@
 import ChatForm from '../components/ChatForm.jsx'
+import heroImg from '../assets/CA image.avif'
+import discussImg from '../assets/Discuss.png'
+import sharedocsImg from '../assets/Sharedocuments.png'
+import completionImg from '../assets/Final Filing Confirmation.png'
 import './Home.css'
 
 const services = [
@@ -10,9 +14,9 @@ const services = [
 ]
 
 const steps = [
-  ['Discuss', 'Every engagement starts with a conversation. Tell us your requirements and questions, so we understand what needs to be done.', '/src/assets/Discuss.png'],
-  ['Share documents', 'You receive a clear checklist of the documents needed, so you know exactly what to send and nothing gets missed.', '/src/assets/Sharedocuments.png'],
-  ['Completion', 'We complete the work and the filing. After that, you get updates along with your records.', '/src/assets/Final Filing Confirmation.png'],
+  ['Discuss', 'Every engagement starts with a conversation. Tell us your requirements and questions, so we understand what needs to be done.', discussImg],
+  ['Share documents', 'You receive a clear checklist of the documents needed, so you know exactly what to send and nothing gets missed.', sharedocsImg],
+  ['Completion', 'We complete the work and the filing. After that, you get updates along with your records.', completionImg],
 ]
 
 function Home() {
@@ -37,7 +41,7 @@ function Home() {
         <div className="hero-photo">
           <span>Photo</span>
           <img
-            src="/src/assets/CA image.avif"
+            src={heroImg}
             alt="CA Manjul Nagar"
             onError={(e) => { e.currentTarget.style.display = 'none' }}
           />
