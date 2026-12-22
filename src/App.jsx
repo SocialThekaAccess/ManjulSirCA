@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
-import { go } from './router.js'
+import Navbar from './components/Navbar.jsx'
 import './App.css'
 
 const year = new Date().getFullYear()
@@ -34,33 +34,7 @@ function App() {
 
   return (
     <>
-      <nav id="navbar">
-        <a
-          className="brand"
-          href="#/"
-          onClick={() => go('/')}
-        >
-          Manjul Sir CA
-        </a>
-        <ul>
-          <li>
-            <a
-              href="#/"
-              className={path === '/' ? 'active' : undefined}
-            >
-              Home
-            </a>
-          </li>
-          <li>
-            <a
-              href="#/about"
-              className={path === '/about' ? 'active' : undefined}
-            >
-              About
-            </a>
-          </li>
-        </ul>
-      </nav>
+      <Navbar path={path} />
 
       <main>
         <Page />

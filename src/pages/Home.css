@@ -1,95 +1,276 @@
-@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Instrument+Sans:wght@400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-/* Theme: CA ki ledger book */
+/* Light theme */
+#root { width: 100%; max-width: none; margin: 0; border: 0; }
+body { margin: 0; background: #fff; }
+
 .home {
-  --paper: #eef4ec;
-  --rule: #b9d0be;
-  --green: #12402f;
-  --ink: #1b2440;
-  --red: #b3343a;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: 'Instrument Sans', system-ui, sans-serif;
+  --red: #ff3d3d;
+  --card: #fff;
+  --line: #e8eaed;
+  --muted: #5b6670;
+  background: #fff;
+  color: #111718;
+  font-family: 'Montserrat', system-ui, sans-serif;
   line-height: 1.6;
-  text-align: left;
+  text-align: center;
 }
-.home section { padding: 64px max(24px, calc((100% - 1040px) / 2)); }
+.home *, .home *::before, .home *::after { box-sizing: border-box; }
+.home section { padding: 80px max(24px, calc((100% - 1040px) / 2)); }
 .home h1, .home h2, .home h3 {
-  font-family: 'Newsreader', Georgia, serif;
-  color: var(--green);
-  line-height: 1.15;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  color: #111718;
+  line-height: 1.12;
   margin: 0;
 }
-.home h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); letter-spacing: -0.02em; }
-.home h2 { font-size: 2.2rem; margin-bottom: 24px; }
-.home h3 { font-size: 1.35rem; }
+.home h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 40px; }
+.home h3 { font-size: 1.2rem; font-weight: 700; }
 .home p { margin: 0; }
 
+/* Hero. Photo lagani ho toh neeche wali comment dekho */
+.home .hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: 120px;
+  background:
+    linear-gradient(to bottom, transparent 55%, #fff),
+    radial-gradient(ellipse 60% 65% at 50% 35%, #ffdede 0%, #fff1ef 45%, #fff 100%);
+  /* Photo ke liye: public/hero.jpg rakho aur upar wali background ki jagah yeh likho:
+     background: linear-gradient(rgba(255,255,255,.85), #fff), url('/hero.jpg') center / cover; */
+}
+.home .role { color: var(--red); font-weight: 700; text-transform: uppercase; letter-spacing: .2em; font-size: .9rem; }
+.home .hero h1 {
+  font-size: clamp(2.2rem, 5.6vw, 4.6rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  margin: 16px 0 24px;
+  background: linear-gradient(100deg, #111718 70%, #6b7680);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.home .lead { max-width: 58ch; margin: 0 auto; color: #3d474f; font-size: 1.1rem; }
+.home .actions { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-top: 36px; }
+
+.home .btn {
+  display: inline-block;
+  padding: 16px 38px;
+  border-radius: 50px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 0 3px rgba(255,61,61,.18), 0 12px 30px rgba(255,61,61,.35);
+  transition: transform .2s, box-shadow .2s;
+}
+.home .btn:hover { transform: translateY(-3px) scale(1.03); box-shadow: 0 0 0 3px rgba(255,61,61,.3), 0 18px 40px rgba(255,61,61,.5); }
+.home a:focus-visible { outline: 3px solid #111718; outline-offset: 5px; }
+
+/* Services: 3D tilt cards */
+.services ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.services li {
+  flex: 1 1 280px;
+  max-width: 330px;
+  padding: 32px 24px;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 16px 36px rgba(17,23,24,.08);
+  transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .15s ease-out, border-color .2s;
+}
+.services li:hover { border-color: var(--red); }
+.num { display: block; margin-bottom: 16px; color: var(--red); font-weight: 800; font-size: 1.6rem; }
+.services li p { margin-top: 10px; color: var(--muted); }
+
+/* Process */
+.process ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0; }
+.process li { padding: 32px 24px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+.process li p { margin-top: 10px; color: var(--muted); }
+.step { display: grid; place-items: center; width: 48px; height: 48px; margin: 0 auto 16px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 700; }
+
+/* Contact */
+.home .contact { background: radial-gradient(ellipse at bottom, #ffe4e4, #fff7f6 70%); }
+.home .contact h2 { margin-bottom: 8px; }
+.home .contact .btn { margin-top: 28px; max-width: 100%; overflow-wrap: anywhere; }
+
+#footer { margin: 0; padding: 24px; background: #fff; color: #6b7680; border-top: 1px solid #e8eaed; text-align: center; }
+
+@media (max-width: 800px) {
+  .home section { padding-block: 56px; }
+  .home .hero { padding-top: 110px; }
+  .home .hero h1 br { display: none; }
+  .process ol { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .services li, .home .btn { transition: none; }
+}
+
+/* Dono buttons left-right */
+.home .actions { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 20px; }
+
+/* Manjul sir ki photo: public/manjul.jpg */
+.home .hero {
+  background:
+    linear-gradient(rgba(255,255,255,.75), rgba(255,255,255,.75) 60%, #fff),
+    url('/manjul.jpg') center top / cover no-repeat,
+    #fff1ef;
+}
+
+/* Hero: left mein text, right mein photo */
 .home .hero {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.3fr .7fr;
   align-items: center;
+  gap: 48px;
+  text-align: left;
+  background:
+    radial-gradient(ellipse 50% 65% at 75% 45%, #ffdede, transparent 70%),
+    #fff;
 }
-.role { font-size: 1.15rem; color: var(--red); font-weight: 600; }
-.lead { font-size: 1.2rem; max-width: 34ch; margin-top: 16px !important; }
-/* accounting wali double underline */
-.hero h1 { border-bottom: 6px double var(--green); padding-bottom: 12px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.btn {
-  font: 600 1rem 'Instrument Sans', sans-serif;
-  padding: 12px 22px;
-  border: 2px solid var(--green);
-  background: transparent;
-  color: var(--green);
-  text-decoration: none;
-  cursor: pointer;
+.home .hero h1 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
+.home .hero h1 br { display: none; }
+.home .lead { margin: 0; }
+.home .actions { justify-content: flex-start; gap: 16px; }
+.hero-photo {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 4 / 5;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 6px solid #fff;
+  border-radius: 28px;
+  background: #fff1ef;
+  color: #9aa3ab;
+  box-shadow: 0 24px 60px rgba(17,23,24,.16);
 }
-.btn.solid { background: var(--green); color: var(--paper); }
-.btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
-.home a:focus-visible, .btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-.card-ca { background: var(--green); color: var(--paper); padding: 32px; border-radius: 12px; box-shadow: 12px 12px 0 var(--rule); }
-.mono { display: block; font: 700 5rem/1 'Newsreader', Georgia, serif; margin-bottom: 24px; }
-.home .card-ca p { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.25); font-size: 1.1rem; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
-.home .ledger {
-  background-color: #fbfdf9;
-  border-block: 2px solid var(--green);
+@media (max-width: 800px) {
+  .home .hero { grid-template-columns: 1fr; text-align: center; }
+  .home .lead { margin: 0 auto; }
+  .home .actions { justify-content: center; }
+  .hero-photo { max-width: 280px; justify-self: center; }
 }
-.ledger ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.ledger li {
+
+/* Buttons ka text hamesha white (purple/blue visited link wala rang hatao) */
+.home a.btn, .home a.btn:visited, .home a.btn:hover { color: #fff !important; }
+
+/* Contact form */
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  max-width: 640px;
+  margin: 32px auto 0;
+  padding: 32px;
+  text-align: left;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(17,23,24,.12);
+}
+.form label { display: grid; gap: 6px; font-weight: 600; font-size: .9rem; min-width: 0; }
+.form .full { grid-column: 1 / -1; }
+.form input, .form select, .form textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid #e2e5e8;
+  border-radius: 12px;
+  background: #fafbfb;
+  color: #111718;
+  font: 500 1rem 'Montserrat', system-ui, sans-serif;
+}
+.form textarea { resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus {
+  outline: none;
+  border-color: #ff3d3d;
+  box-shadow: 0 0 0 4px rgba(255,61,61,.15);
+}
+.form .btn { border: 0; cursor: pointer; font: 700 1rem 'Montserrat', system-ui, sans-serif; }
+@media (max-width: 600px) {
+  .form { grid-template-columns: 1fr; padding: 22px; }
+}
+
+/* Journey: left heading ruka rehta hai, right mein cards ek ke upar ek */
+.home .journey {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  border-bottom: 1px solid var(--rule);
+  gap: 40px;
+  padding-inline: max(24px, calc((100% - 1200px) / 2));
+  text-align: left;
+  background: #fafbfb;
 }
-.ledger li h3 { padding: 20px 16px 20px 0; border-right: 3px double var(--red); }
-.ledger li p { padding: 20px 24px; }
-.ledger li:hover { background: var(--paper); }
-
-.process ol {
+.journey-side { position: sticky; top: 120px; align-self: start; }
+.home .journey h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 32px; }
+.journey ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 64px; }
+.journey li {
+  position: sticky;
+  min-height: 300px;
+  padding: 40px 280px 40px 40px;
+  background: #fff;
+  border: 1.5px solid #e2e5e8;
+  border-radius: 32px;
+  box-shadow: 0 -8px 40px rgba(17,23,24,.07);
+}
+.home .journey h3 { font-size: 1.7rem; }
+.journey li p { margin-top: 16px; color: #5b6670; }
+.journey-image {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  width: 220px;
+  height: 230px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  padding: 0;
-  margin: 0;
-  list-style-position: inside;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(150deg, #ffdede, #fff1ef);
+  color: #ff3d3d;
+  font-size: 4rem;
+  font-weight: 800;
+  transform: rotate(-6deg);
+  box-shadow: 0 20px 40px rgba(17,23,24,.15);
+  transition: transform .3s;
 }
-.process li { border-top: 3px solid var(--green); padding-top: 16px; }
-.process li::marker { color: var(--red); font-weight: 600; }
-
-.home .contact { background: var(--green); color: var(--paper); }
-.contact h2 { color: var(--paper); margin-bottom: 8px; }
-.contact a { display: inline-block; margin-top: 16px; color: #fff; font-size: 1.4rem; overflow-wrap: anywhere; }
-
-@media (max-width: 720px) {
-  .home section { padding-block: 44px; }
-  .home .hero, .process ol, .ledger li { grid-template-columns: 1fr; }
-  .ledger li h3 { border-right: 0; padding-bottom: 0; }
-  .ledger li p { padding: 8px 0 20px; }
+.journey li:hover .journey-image { transform: rotate(0) scale(1.05); }
+.journey-image img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 6px 6px 6px 20px;
+  border: 1.5px solid #d5d9dd;
+  border-radius: 50px;
+  color: #111718 !important;
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
 }
+.more b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #ff3d3d; color: #fff; }
+.more:hover { border-color: #ff3d3d; }
 
-/* purani App.css / index.css ko override karne ke liye */
-.home .hero h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); margin: 8px 0 0; line-height: 1.15; }
-.home .hero .btn { border: 2px solid var(--green); border-radius: 8px; margin: 0; background: transparent; color: var(--green); }
-.home .hero .btn.solid { background: var(--green); color: var(--paper); }
-.home .hero .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+@media (max-width: 800px) {
+  .home .journey { grid-template-columns: 1fr; }
+  .journey-side, .journey li { position: static; }
+  .journey ol { gap: 24px; }
+  .journey li { padding: 24px; }
+  .journey-image { position: static; width: 100%; height: 180px; margin-bottom: 24px; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .journey-image { transition: none; } }

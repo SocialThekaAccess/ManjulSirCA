@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* Floating glass pill navbar */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  width: min(940px, calc(100% - 24px));
+  margin: 0 auto;
+  border: 1px solid #eceef0;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, .85);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 40px rgba(17,23,24,.1);
+  font-family: 'Montserrat', system-ui, sans-serif;
+}
+.navbar * { box-sizing: border-box; }
+.navbar-container { display: flex; align-items: center; gap: 20px; padding: 8px 8px 8px 30px; }
+
+.navbar .navbar-logo { display: flex; align-items: center; gap: 6px; margin-right: auto; text-decoration: none; }
+.navbar .logo-mark, .navbar .logo-text { color: #111718; font-weight: 800; font-size: 1.15rem; white-space: nowrap; }
+.navbar .logo-text::after { content: '*'; margin-left: 2px; color: #ff3d3d; position: relative; top: -.3em; line-height: 0; }
+
+.navbar .navbar-menu { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.navbar .navbar-menu a {
+  position: relative;
+  display: block;
+  padding: 8px 14px;
+  color: #3d474f;
+  font-weight: 600;
+  font-size: .95rem;
+  text-decoration: none;
+  transition: color .2s;
+}
+.navbar .navbar-menu a::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
+  background: #ff3d3d;
+  transform: scaleX(0);
+  transition: transform .25s;
+}
+.navbar .navbar-menu a:hover, .navbar .navbar-menu a.active { color: #ff3d3d; }
+.navbar .navbar-menu a:hover::after, .navbar .navbar-menu a.active::after { transform: scaleX(1); }
+
+.navbar .navbar-cta {
+  padding: 13px 26px;
+  border-radius: 50px;
+  background: #111718;
+  color: #fff;
+  font-weight: 700;
+  font-size: .95rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s, color .2s;
+}
+.navbar .navbar-cta:hover { background: #ff3d3d; color: #fff; }
+.navbar a:focus-visible, .navbar button:focus-visible { outline: 3px solid #111718; outline-offset: 2px; }
+
+.navbar .hamburger { display: none; flex-direction: column; gap: 5px; padding: 10px; border: 0; background: none; cursor: pointer; }
+.hamburger span { width: 24px; height: 3px; border-radius: 3px; background: #111718; transition: .25s; }
+.hamburger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+#services, #contact { scroll-margin-top: 90px; }
+/* jin pages pe hero nahi hai (About), unka content navbar ke neeche na chhupe */
+main:not(:has(.hero)) { padding-top: 100px; }
+
+@media (max-width: 720px) {
+  .navbar { top: 12px; }
+  .navbar-container { gap: 8px; padding: 6px 8px 6px 18px; }
+  .navbar .hamburger { display: flex; }
+  .navbar .navbar-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    border-radius: 24px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(17,23,24,.15);
+  }
+  .navbar .navbar-menu.active { display: flex; }
+  .navbar .navbar-cta { padding: 10px 14px; font-size: .8rem; }
+  .navbar .logo-mark, .navbar .logo-text { font-size: 1rem; }
+}
+@media (max-width: 350px) {
+  .navbar .logo-text { display: none; }
+}
+
+/* Chhota navbar */
+.navbar { top: 14px; width: min(760px, calc(100% - 24px)); }
+.navbar .navbar-container { gap: 14px; padding: 5px 5px 5px 22px; }
+.navbar .logo-mark, .navbar .logo-text { font-size: .95rem; }
+.navbar .navbar-menu a { padding: 5px 10px; font-size: .82rem; }
+.navbar .navbar-menu a::after { left: 10px; right: 10px; }
+.navbar .navbar-cta { padding: 9px 18px; font-size: .82rem; }
+@media (max-width: 720px) {
+  .navbar .hamburger { padding: 7px 10px; }
+  .navbar .navbar-cta { padding: 8px 12px; font-size: .75rem; }
+}
