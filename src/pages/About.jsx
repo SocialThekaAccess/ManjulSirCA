@@ -1,69 +1,73 @@
-import heroImg from '../assets/hero.png'
+import './About.css'
+
+const details = [
+  ['Qualifications', ['Chartered Accountant (ICAI)', 'B.Com, [University]', '[Certification names]']],
+  ['Areas of practice', ['Income Tax and GST', 'Audit and assurance', 'Company, LLP and ROC compliance']],
+  ['How I work', ['A clear document checklist first', 'Status updates after every filing', 'Notices and representations handled personally']],
+]
+
+const journey = [
+  ['[Year]', 'Qualified as a Chartered Accountant'],
+  ['[Year]', 'Started independent practice'],
+  ['Today', 'Supporting clients with tax, GST and audit work'],
+]
 
 function About() {
   return (
-    <>
-      <section id="about-intro">
-        <img src={heroImg} className="hero-photo" alt="CA Manjul Nagar" />
-        <div className="about-text">
-          <h1>About CA Manjul Nagar</h1>
-          <p>
-            CA Manjul Nagar ek practising Chartered Accountant hain jo
-            individuals, businesses aur startups ko direct aur indirect tax,
-            audit aur compliance matters mein guide karte hain.
+    <div className="about">
+      <section className="about-intro">
+        <img
+          className="about-photo"
+          src="/manjul.jpg"
+          alt="CA Manjul Nagar"
+          onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/man.svg' }}
+        />
+        <div>
+          <h1>Hello, I’m CA Manjul Nagar.</h1>
+          <p className="about-lead">
+            I am a practising Chartered Accountant, working with individuals,
+            businesses and startups on tax, audit and compliance.
           </p>
           <p>
-            Unka approach simple hai: accounts saaf rakho, deadlines miss mat
-            karo, aur client ko har step plain language mein samjhao.
+            Most people do not want to become tax experts. They want to know
+            what is due, what to send and where their filing stands. My job is
+            to answer those questions in plain language.
           </p>
+          <p>
+            My approach is simple: keep the accounts clean, stay ahead of
+            deadlines and explain each step before we take it.
+          </p>
+          <p className="about-sign">
+            <strong>Manjul Nagar</strong>
+            <span>Chartered Accountant</span>
+          </p>
+          <a className="about-btn" href="mailto:camanjulnagar@example.com">Write to me</a>
         </div>
       </section>
 
-      <section id="about-details">
-        <div className="cards">
-          <div className="card">
-            <h2>Qualifications</h2>
-            <ul className="plain-list">
-              <li>Chartered Accountant (ICAI)</li>
-              <li>B.Com — [University]</li>
-              <li>Certifications — [Course names]</li>
+      <section className="about-details">
+        {details.map(([title, items]) => (
+          <div key={title}>
+            <h2>{title}</h2>
+            <ul>
+              {items.map((item) => <li key={item}>{item}</li>)}
             </ul>
           </div>
-          <div className="card">
-            <h2>Experience</h2>
-            <ul className="plain-list">
-              <li>[X]+ saal practice experience</li>
-              <li>Income Tax, GST, Audit &amp; Assurance</li>
-              <li>Company / LLP incorporation aur ROC compliance</li>
-            </ul>
-          </div>
-          <div className="card">
-            <h2>How I Work</h2>
-            <ul className="plain-list">
-              <li>Documents ka clear checklist pehle</li>
-              <li>Regular status updates har filing ke baad</li>
-              <li>Notices aur representations personally handled</li>
-            </ul>
-          </div>
-        </div>
+        ))}
       </section>
 
-      <section id="timeline">
-        <h2>Journey</h2>
-        <ol className="timeline">
-          <li>
-            <strong>[Year]</strong> — CA qualification complete ki
-          </li>
-          <li>
-            <strong>[Year]</strong> — Independent practice shuru ki
-          </li>
-          <li>
-            <strong>Aaj</strong> — Tax, GST aur audit clients ko full-service
-            support de rahe hain
-          </li>
+      <section className="about-journey">
+        <h2>My journey</h2>
+        <ol>
+          {journey.map(([year, text]) => (
+            <li key={text}>
+              <strong>{year}</strong>
+              <span>{text}</span>
+            </li>
+          ))}
         </ol>
       </section>
-    </>
+    </div>
   )
 }
 

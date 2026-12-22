@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+.about { font-family: 'Montserrat', system-ui, sans-serif; color: #3d474f; line-height: 1.7; text-align: left; }
+.about *, .about *::before, .about *::after { box-sizing: border-box; }
+.about section { padding: 72px max(24px, calc((100% - 1040px) / 2)); }
+.about h1, .about h2 { font-family: inherit; color: #0b1f4d; line-height: 1.2; margin: 0; }
+.about p { margin: 0 0 18px; }
+
+/* Intro */
+.about .about-intro { display: grid; grid-template-columns: 360px 1fr; gap: 72px; align-items: start; padding-top: 40px; }
+.about-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 20px;
+  box-shadow: 0 30px 60px rgba(11,31,77,.2);
+}
+.about h1 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); font-weight: 800; letter-spacing: -.02em; margin-bottom: 24px; }
+.about .about-lead { font-size: 1.25rem; font-weight: 600; color: #111718; }
+.about .about-sign { display: grid; margin: 28px 0; padding-top: 20px; border-top: 1px solid #dfe4ee; line-height: 1.5; }
+.about-sign strong { color: #0b1f4d; font-size: 1.3rem; }
+.about-sign span { font-size: .9rem; }
+.about-btn { display: inline-block; padding: 13px 28px; border-radius: 12px; background: #1d4ed8; color: #fff !important; font-weight: 700; text-decoration: none; }
+.about-btn:hover { background: #0b1f4d; }
+.about-btn:focus-visible { outline: 3px solid #111718; outline-offset: 3px; }
+
+/* Details: teen column, upar navy line */
+.about .about-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; background: #f5f7fd; }
+.about-details > div { border-top: 3px solid #0b1f4d; padding-top: 20px; }
+.about-details h2 { font-size: 1.2rem; font-weight: 800; margin-bottom: 12px; }
+.about ul, .about ol { list-style: none; margin: 0; padding: 0; }
+.about-details li { padding: 10px 0; border-bottom: 1px solid #dfe4ee; }
+.about-details li:last-child { border-bottom: 0; }
+
+/* Journey */
+.about .about-journey { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+.about-journey h2 { font-size: 2rem; font-weight: 800; }
+.about-journey li { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid #dfe4ee; }
+.about-journey li:first-child { padding-top: 0; }
+.about-journey strong { color: #1d4ed8; }
+
+@media (max-width: 800px) {
+  .about section { padding-block: 48px; }
+  .about .about-intro, .about .about-details, .about .about-journey { grid-template-columns: 1fr; gap: 32px; }
+  .about-photo { max-width: 320px; justify-self: center; }
+  .about-journey li { grid-template-columns: 80px 1fr; }
+}

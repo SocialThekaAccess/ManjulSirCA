@@ -1,0 +1,31 @@
+.footer { background: #111718; color: #aeb8bb; text-align: left; font-family: 'Montserrat', system-ui, sans-serif; border-top: 4px solid #1d4ed8; }
+.footer .footer-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+.footer .footer-cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding: 48px 0; border-bottom: 1px solid #2b3234; }
+.footer h2 { margin: 0; color: #fff; font-size: clamp(1.6rem, 3.5vw, 2.4rem); letter-spacing: -.02em; }
+.footer .footer-call { padding: 15px 28px; border-radius: 50px; background: #1d4ed8; color: #fff; font-weight: 700; text-decoration: none; }
+.footer .footer-call:hover { background: #fff; color: #111718; }
+
+.footer .footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.5fr; gap: 40px; padding: 48px 0; }
+.footer h3, .footer h4 { margin: 0 0 18px; color: #fff; }
+.footer h3 { font-size: 1.35rem; }
+.footer h3 span { color: #1d4ed8; }
+.footer h4 { font-size: 1rem; }
+.footer p { margin: 0; line-height: 1.7; }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.footer li { overflow-wrap: anywhere; }
+.footer a { color: #aeb8bb; text-decoration: none; transition: color .2s, background .2s; }
+.footer li a:hover, .footer .footer-bottom a:hover { color: #3b82f6; }
+
+.footer .footer-social { display: flex; gap: 10px; margin-top: 22px; }
+.footer .footer-social a { display: grid; place-items: center; width: 40px; height: 40px; border: 1.5px solid #2b3234; border-radius: 50%; color: #fff; font-weight: 700; }
+.footer .footer-social a:hover { background: #1d4ed8; border-color: #1d4ed8; }
+
+.footer .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 22px 0; border-top: 1px solid #2b3234; font-size: .85rem; }
+.footer .footer-bottom div { display: flex; gap: 20px; }
+
+@media (max-width: 900px) { .footer .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .footer .footer-grid { grid-template-columns: 1fr; } }
+.footer .footer-info { display: flex; align-items: flex-start; gap: 10px; }
+.footer .footer-info > svg { flex: none; margin-top: 2px; color: #1d4ed8; }
+.footer .footer-info > a, .footer .footer-info > span { min-width: 0; }

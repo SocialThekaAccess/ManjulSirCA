@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+.sb { --blue: #1d4ed8; --navy: #0b1f4d; --mute: #56616b; --tint: #f3f6ff; --line: #d9e2fb; --gold: #fbbf24;
+  background: #fff; color: var(--navy); font-family: 'Montserrat', system-ui, sans-serif; line-height: 1.6; text-align: left; padding-bottom: 80px; }
+.sb * { box-sizing: border-box; }
+.sb h1, .sb h2, .sb h3 { font-family: inherit; color: inherit; margin: 0; line-height: 1.25; letter-spacing: -0.02em; }
+.sb p { margin: 0; }
+.sb button, .sb summary { font-family: inherit; cursor: pointer; }
+.sb :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.sb-hero { background: radial-gradient(circle at 20% 0%, #1c3f94 0%, var(--navy) 60%); padding: 36px 16px 56px; text-align: center; }
+.sb .sb-hero h1 { color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.7rem); font-weight: 800; }
+.sb .sb-hero > p { color: #cdd7ee; margin: 8px 0 24px; }
+
+.sb a.sb-btn { display: inline-block; background: var(--blue); color: #fff; padding: 14px 28px; border-radius: 40px; font-weight: 700; text-decoration: none; }
+
+.sb-section { max-width: 1040px; margin: 0 auto; padding: 80px 16px 0; }
+.sb-section > h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; text-align: center; margin-bottom: 36px; }
+.sb-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.sb-grid article { padding: 22px 0; border-top: 2px solid var(--line); }
+.sb h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.sb-grid p, .sb-path p, .sb details p { color: var(--mute); }
+
+.sb-path { display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; counter-reset: s; text-align: center; }
+.sb-path li { counter-increment: s; position: relative; padding: 0 10px; }
+.sb-path li::before { content: counter(s); position: relative; z-index: 1; display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; }
+.sb-path li:not(:last-child)::after { content: ''; position: absolute; top: 25px; left: 50%; width: 100%; height: 2px; background: var(--gold); }
+
+.sb details { max-width: 800px; margin: 0 auto; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.sb summary { font-weight: 700; }
+.sb details p { margin-top: 10px; }
+
+.sb-cta { max-width: 1008px; width: calc(100% - 32px); margin: 80px auto 0; padding: 52px 24px; text-align: center; background: var(--navy); color: #fff; border-radius: 24px; }
+.sb .sb-cta h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: 24px; }
+.sb .sb-link { display: block; margin-top: 16px; color: #cdd7ee; font-weight: 700; }
+
+@media (max-width: 800px) {
+  .sb-path { grid-template-columns: 1fr 1fr; row-gap: 28px; }
+  .sb-path li::after { display: none; }
+}
+
+/* Growth staircase */
+.sb-stairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: end; max-width: 760px; height: 190px; margin: 0 auto; border-bottom: 3px solid rgba(255, 255, 255, 0.35); }
+.sb-stairs button { position: relative; height: 40%; padding: 12px 4px; border: 0; border-radius: 16px 16px 0 0; background: rgba(255, 255, 255, 0.12); color: #fff; font-weight: 700; font-size: 0.9rem; overflow-wrap: anywhere; transition: background 0.25s, translate 0.25s; }
+.sb-stairs button:nth-child(2) { height: 56%; }
+.sb-stairs button:nth-child(3) { height: 72%; }
+.sb-stairs button:nth-child(4) { height: 88%; }
+.sb-stairs button[aria-pressed='true'] { background: linear-gradient(180deg, #fde68a, #f59e0b); color: var(--navy); translate: 0 -8px; }
+.sb-stairs button[aria-pressed='true']::before { content: ''; position: absolute; top: -18px; left: calc(50% - 8px); width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 7px rgba(255, 255, 255, 0.2); }
+.sb-story { max-width: 620px; margin: 24px auto 0; animation: sb-in 0.35s ease; }
+.sb .sb-story h2 { color: var(--gold); font-size: 1.4rem; font-weight: 800; }
+.sb .sb-story p { color: #dbe4f8; margin: 8px 0 18px; }
+.sb .sb-story a.sb-btn { background: #fff; color: var(--navy); }
+@keyframes sb-in { from { opacity: 0; translate: 0 8px; } }
+@media (max-width: 500px) { .sb-stairs button { font-size: 0.68rem; } }
+@media (prefers-reduced-motion: reduce) { .sb-story { animation: none; } }

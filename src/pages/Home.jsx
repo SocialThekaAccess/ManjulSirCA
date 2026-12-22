@@ -10,28 +10,10 @@ const services = [
 ]
 
 const steps = [
-  ['Discuss', 'Every engagement starts with a conversation. Tell us your requirements and questions, so we understand what needs to be done.', '/step1.jpg'],
-  ['Share documents', 'You receive a clear checklist of the documents needed, so you know exactly what to send and nothing gets missed.', '/step2.jpg'],
-  ['Completion', 'We complete the work and the filing. After that, you get updates along with your records.', '/step3.jpg'],
+  ['Discuss', 'Every engagement starts with a conversation. Tell us your requirements and questions, so we understand what needs to be done.', '/src/assets/Discuss.png'],
+  ['Share documents', 'You receive a clear checklist of the documents needed, so you know exactly what to send and nothing gets missed.', '/src/assets/Sharedocuments.png'],
+  ['Completion', 'We complete the work and the filing. After that, you get updates along with your records.', '/src/assets/Final Filing Confirmation.png'],
 ]
-
-// Mouse ke hisaab se 3D tilt (touch screens pe band)
-function tilt(e) {
-  if (e.pointerType !== 'mouse') return
-  const el = e.currentTarget
-  const box = el.getBoundingClientRect()
-  const x = (e.clientX - box.left) / box.width - 0.5
-  const y = (e.clientY - box.top) / box.height - 0.5
-  el.style.setProperty('--ry', `${x * 16}deg`)
-  el.style.setProperty('--rx', `${y * -16}deg`)
-}
-
-function reset(e) {
-  e.currentTarget.style.removeProperty('--rx')
-  e.currentTarget.style.removeProperty('--ry')
-}
-
-const tiltProps = { onPointerMove: tilt, onPointerLeave: reset }
 
 function Home() {
   return (
@@ -55,7 +37,7 @@ function Home() {
         <div className="hero-photo">
           <span>Photo</span>
           <img
-            src="/manjul.jpg"
+            src="/src/assets/CA image.avif"
             alt="CA Manjul Nagar"
             onError={(e) => { e.currentTarget.style.display = 'none' }}
           />
@@ -64,15 +46,16 @@ function Home() {
 
       <section id="services" className="services">
         <h2>Services</h2>
+        <p className="sub">What we do</p>
         <ul>
-          {services.map(([name, text], i) => (
-            <li key={name} {...tiltProps}>
-              <span className="num">{String(i + 1).padStart(2, '0')}</span>
+          {services.map(([name, text]) => (
+            <li key={name}>
               <h3>{name}</h3>
               <p>{text}</p>
             </li>
           ))}
         </ul>
+        <a className="btn" href="#contact">Ask us</a>
       </section>
 
       <section className="journey">
