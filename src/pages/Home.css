@@ -1,0 +1,95 @@
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Instrument+Sans:wght@400;600&display=swap');
+
+/* Theme: CA ki ledger book */
+.home {
+  --paper: #eef4ec;
+  --rule: #b9d0be;
+  --green: #12402f;
+  --ink: #1b2440;
+  --red: #b3343a;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  line-height: 1.6;
+  text-align: left;
+}
+.home section { padding: 64px max(24px, calc((100% - 1040px) / 2)); }
+.home h1, .home h2, .home h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  color: var(--green);
+  line-height: 1.15;
+  margin: 0;
+}
+.home h1 { font-size: clamp(2.8rem, 8vw, 5.5rem); letter-spacing: -0.02em; }
+.home h2 { font-size: 2.2rem; margin-bottom: 24px; }
+.home h3 { font-size: 1.35rem; }
+.home p { margin: 0; }
+
+.home .hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.role { font-size: 1.15rem; color: var(--red); font-weight: 600; }
+.lead { font-size: 1.2rem; max-width: 34ch; margin-top: 16px !important; }
+/* accounting wali double underline */
+.hero h1 { border-bottom: 6px double var(--green); padding-bottom: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn {
+  font: 600 1rem 'Instrument Sans', sans-serif;
+  padding: 12px 22px;
+  border: 2px solid var(--green);
+  background: transparent;
+  color: var(--green);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn.solid { background: var(--green); color: var(--paper); }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.home a:focus-visible, .btn:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.card-ca { background: var(--green); color: var(--paper); padding: 32px; border-radius: 12px; box-shadow: 12px 12px 0 var(--rule); }
+.mono { display: block; font: 700 5rem/1 'Newsreader', Georgia, serif; margin-bottom: 24px; }
+.home .card-ca p { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.25); font-size: 1.1rem; }
+
+.home .ledger {
+  background-color: #fbfdf9;
+  border-block: 2px solid var(--green);
+}
+.ledger ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.ledger li {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger li h3 { padding: 20px 16px 20px 0; border-right: 3px double var(--red); }
+.ledger li p { padding: 20px 24px; }
+.ledger li:hover { background: var(--paper); }
+
+.process ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  padding: 0;
+  margin: 0;
+  list-style-position: inside;
+}
+.process li { border-top: 3px solid var(--green); padding-top: 16px; }
+.process li::marker { color: var(--red); font-weight: 600; }
+
+.home .contact { background: var(--green); color: var(--paper); }
+.contact h2 { color: var(--paper); margin-bottom: 8px; }
+.contact a { display: inline-block; margin-top: 16px; color: #fff; font-size: 1.4rem; overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  .home section { padding-block: 44px; }
+  .home .hero, .process ol, .ledger li { grid-template-columns: 1fr; }
+  .ledger li h3 { border-right: 0; padding-bottom: 0; }
+  .ledger li p { padding: 8px 0 20px; }
+}
+
+/* purani App.css / index.css ko override karne ke liye */
+.home .hero h1 { font-size: clamp(2.4rem, 4.6vw, 4rem); margin: 8px 0 0; line-height: 1.15; }
+.home .hero .btn { border: 2px solid var(--green); border-radius: 8px; margin: 0; background: transparent; color: var(--green); }
+.home .hero .btn.solid { background: var(--green); color: var(--paper); }
+.home .hero .btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
