@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Navbar.css'
 
 const servicesDropdown = [
@@ -31,35 +32,35 @@ function Navbar({ path }) {
     <nav className="navbar">
       <div className="navbar-container">
         {/* Logo */}
-        <a href="#/" className="navbar-logo" onClick={closeMenu}>
+        <Link to="/" className="navbar-logo" onClick={closeMenu}>
           <span className="logo-mark">CA</span>
           <span className="logo-text">Manjul Nagar</span>
-        </a>
+        </Link>
 
         {/* Menu */}
         <ul className={`navbar-menu ${isMenuOpen ? 'active' : ''}`}>
           <li>
-            <a href="#/" className={!isAbout && !isServices ? 'active' : ''} onClick={closeMenu}>Home</a>
+            <Link to="/" className={!isAbout && !isServices ? 'active' : ''} onClick={closeMenu}>Home</Link>
           </li>
           <li>
-            <a href="#/about" className={isAbout ? 'active' : ''} onClick={closeMenu}>About</a>
+            <Link to="/about" className={isAbout ? 'active' : ''} onClick={closeMenu}>About</Link>
           </li>
           <li className="dropdown">
-            <a href="#/services" className={isServices ? 'active' : ''} onClick={closeMenu}>
+            <Link to="/services" className={isServices ? 'active' : ''} onClick={closeMenu}>
               Services
               <span className="dropdown-arrow">▾</span>
-            </a>
+            </Link>
             <div className="dropdown-menu">
               {servicesDropdown.map((service) => (
-                <a
+                <Link
                   key={service.id}
-                  href={`#/services/${service.id}`}
+                  to={`/services/${service.id}`}
                   className="dropdown-item"
                   onClick={closeMenu}
                 >
                   <span className="dropdown-icon">{service.icon}</span>
                   {service.name}
-                </a>
+                </Link>
               ))}
             </div>
           </li>

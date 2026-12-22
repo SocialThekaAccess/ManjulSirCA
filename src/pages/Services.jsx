@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './Services.css'
 
 const services = [
@@ -50,16 +51,16 @@ function Services() {
       <section className="services-list">
         <div className="services-container">
           {services.map((service) => (
-            <a
+            <Link
               key={service.id}
-              href={`#/services/${service.id}`}
+              to={`/services/${service.id}`}
               className="service-card"
             >
               <span className="service-icon">{service.icon}</span>
               <h3>{service.name}</h3>
               <p>{service.description}</p>
               <span className="service-arrow">→</span>
-            </a>
+            </Link>
           ))}
         </div>
       </section>

@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Services from './pages/Services.jsx'
@@ -12,50 +13,46 @@ import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import './App.css'
 
-const routes = {
-  '/': Home,
-  '/about': About,
-  '/services': Services,
-  '/services/indirect-tax-gst': IndirectTaxGST,
-  '/services/direct-tax': DirectTax,
-  '/services/audit-assurance': AuditAssurance,
-  '/services/startup-business': StartupBusiness,
-  '/services/virtual-cfo': VirtualCFO,
-  '/services/international-fema': InternationalFEMA,
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+  
+  return null
+}
+
+function AppContent() {
+  const location = useLocation()
+  
+  return (
+    <>
+      <Navbar path={location.pathname} />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/indirect-tax-gst" element={<IndirectTaxGST />} />
+          <Route path="/services/direct-tax" element={<DirectTax />} />
+          <Route path="/services/audit-assurance" element={<AuditAssurance />} />
+          <Route path="/services/startup-business" element={<StartupBusiness />} />
+          <Route path="/services/virtual-cfo" element={<VirtualCFO />} />
+          <Route path="/services/international-fema" element={<InternationalFEMA />} />
+        </Routes>
+      </main>
+      <Footer />
+    </>
+  )
 }
 
 function App() {
-  const [path, setPath] = useState(
-    () => window.location.hash.replace(/^#/, '') || '/',
-  )
-
-  useEffect(() => {
-    const onHashChange = () =>
-      setPath(window.location.hash.replace(/^#/, '') || '/')
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
-  }, [])
-
-  useEffect(() => {
-    document.title =
-      path === '/about'
-        ? 'About | CA Manjul Nagar'
-        : 'CA Manjul Nagar | Chartered Accountant'
-  }, [path])
-
-  // Check if it's a service detail page
-  const Page = routes[path] ?? Home
-
   return (
-    <>
-      <Navbar path={path} />
-
-      <main>
-        <Page />
-      </main>
-
-      <Footer />
-    </>
+    <BrowserRouter>
+      <ScrollToTop />
+      <AppContent />
+    </BrowserRouter>
   )
 }
 
