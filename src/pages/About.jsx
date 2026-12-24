@@ -1,15 +1,15 @@
 import './About.css'
 
 const details = [
-  ['Qualifications', ['Chartered Accountant (ICAI)', 'B.Com, [University]', '[Certification names]']],
+  ['Qualifications', ['Fellow Chartered Accountant (FCA), ICAI', 'Working Partner at M S Chambyal & Associates', 'Practicing since September 2018']],
   ['Areas of practice', ['Income Tax and GST', 'Audit and assurance', 'Company, LLP and ROC compliance']],
   ['How I work', ['A clear document checklist first', 'Status updates after every filing', 'Notices and representations handled personally']],
 ]
 
 const journey = [
-  ['[Year]', 'Qualified as a Chartered Accountant'],
-  ['[Year]', 'Started independent practice'],
-  ['Today', 'Supporting clients with tax, GST and audit work'],
+  ['September 2018', 'Qualified as a Chartered Accountant'],
+  ['5th September 2018', 'Started independent practice'],
+  ['Today', 'Supporting clients with tax, GST and audit work as FCA'],
 ]
 
 function About() {
@@ -19,14 +19,14 @@ function About() {
         <img
           className="about-photo"
           src="/manjul.jpg"
-          alt="CA Manjul Nagar"
+          alt="FCA Manjul Nagar"
           onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/man.svg' }}
         />
         <div>
-          <h1>Hello, I’m CA Manjul Nagar.</h1>
+          <h1>Hello, I'm FCA Manjul Nagar.</h1>
           <p className="about-lead">
-            I am a practising Chartered Accountant, working with individuals,
-            businesses and startups on tax, audit and compliance.
+            I am a Working Partner at M S Chambyal & Associates and a practising Fellow Chartered Accountant, 
+            working with individuals, businesses and startups on tax, audit and compliance since September 2018.
           </p>
           <p>
             Most people do not want to become tax experts. They want to know
@@ -38,10 +38,10 @@ function About() {
             deadlines and explain each step before we take it.
           </p>
           <p className="about-sign">
-            <strong>Manjul Nagar</strong>
-            <span>Chartered Accountant</span>
+            <strong>Manjul Nagar, FCA</strong>
+            <span>Working Partner, M S Chambyal & Associates</span>
           </p>
-          <a className="about-btn" href="mailto:camanjulnagar@example.com">Write to me</a>
+          <a className="about-btn" href="mailto:manjul.10.nagar@gmail.com">Write to me</a>
         </div>
       </section>
 

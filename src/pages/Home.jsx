@@ -24,15 +24,15 @@ function Home() {
     <div className="home">
       <section className="hero">
         <div className="hero-text">
-          <p className="role">Chartered Accountant</p>
-          <h1>Your Books in Order,<br /> Your Filings on Time.</h1>
+          <p className="role">FCA (Fellow Chartered Accountant)</p>
+          <h1>Your Books in Order <br /> Your Filings on Time</h1>
           <p className="lead">
             Income tax, GST, audit, company compliance and accounting,
             handled with a clear checklist and regular updates.
           </p>
           <div className="actions">
             <a className="btn" href="#contact">Contact Us Today!</a>
-            <a className="btn" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
+            <a className="btn" href="https://wa.me/917837448437" target="_blank" rel="noopener noreferrer">
               Reach Us on WhatsApp
             </a>
           </div>

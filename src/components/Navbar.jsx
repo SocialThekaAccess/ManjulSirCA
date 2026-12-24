@@ -33,7 +33,7 @@ function Navbar({ path }) {
       <div className="navbar-container">
         {/* Logo */}
         <Link to="/" className="navbar-logo" onClick={closeMenu}>
-          <span className="logo-mark">CA</span>
+          <span className="logo-mark">FCA</span>
           <span className="logo-text">Manjul Nagar</span>
         </Link>
 

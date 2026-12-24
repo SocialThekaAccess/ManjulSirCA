@@ -1,8 +1,8 @@
 import './Footer.css'
 
 const year = new Date().getFullYear()
-const PHONE = '+91 98765 43210' // asli number daalo
-const EMAIL = 'camanjulnagar@example.com' // asli email daalo
+const PHONE = '+91 78374 48437'
+const EMAIL = 'manjul.10.nagar@gmail.com'
 const tel = `tel:${PHONE.replace(/\s/g, '')}`
 
 const icon = (d, size = 18) => (
@@ -38,8 +38,8 @@ function Footer() {
 
         <div className="footer-grid">
           <div>
-            <h3>CA Manjul Nagar<span>*</span></h3>
-            <p>Your trusted partner for Income Tax, GST, Audit, and Company Compliance services.</p>
+            <h3>CA Manjul Nagar, FCA<span>*</span></h3>
+            <p>Working Partner at M S Chambyal & Associates. Your trusted partner for Income Tax, GST, Audit, and Company Compliance services.</p>
             <div className="footer-social">
               {social.map(([name, mark, url]) => (
                 <a key={name} href={url} target="_blank" rel="noopener noreferrer" aria-label={name}>{mark}</a>
