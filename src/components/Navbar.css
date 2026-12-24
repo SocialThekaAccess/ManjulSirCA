@@ -633,17 +633,17 @@ main:not(:has(.hero)) {
   .navbar .navbar-cta { padding: 6px 12px; font-size: 0.75rem; }
 }
 
-/* About page mobile: sirf hamburger */
+/* Mobile: home ke alawa har page par sirf hamburger */
 @media (max-width: 720px) {
-  .nav-peek.on-about { display: none; }
-  .navbar.on-about, .navbar.on-about.hidden {
+  .nav-peek.not-home { display: none; }
+  .navbar.not-home, .navbar.not-home.hidden {
     border: 0; background: none; box-shadow: none;
     backdrop-filter: none; -webkit-backdrop-filter: none;
     opacity: 1 !important; filter: none !important; visibility: visible !important; transform: none !important;
     pointer-events: none;
   }
-  .navbar.on-about .navbar-container { justify-content: flex-end; padding: 4px; }
-  .navbar.on-about .navbar-logo, .navbar.on-about .navbar-cta { display: none; }
-  .navbar.on-about .hamburger { pointer-events: auto; background: #08162e; border-color: #e8bd69; box-shadow: 0 8px 22px rgba(5, 18, 42, 0.3); }
-  .navbar.on-about .navbar-menu { pointer-events: auto; }
+  .navbar.not-home .navbar-container { justify-content: flex-end; padding: 4px; }
+  .navbar.not-home .navbar-logo, .navbar.not-home .navbar-cta { display: none; }
+  .navbar.not-home .hamburger { pointer-events: auto; background: #08162e; border-color: #e8bd69; box-shadow: 0 8px 22px rgba(5, 18, 42, 0.3); }
+  .navbar.not-home .navbar-menu { pointer-events: auto; }
 }
