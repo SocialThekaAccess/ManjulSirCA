@@ -1,12 +1,10 @@
 import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import './DirectTax.css'
-
-// Apne router ke hisaab se contact page ka link yahan badlein
-const CONTACT = '#/contact'
 
 // New regime, Tax Year 2026-27, resident individual: [slab ki upper limit, rate]
 const SLABS = [[400000, 0], [800000, 0.05], [1200000, 0.1], [1600000, 0.15], [2000000, 0.2], [2400000, 0.25], [Infinity, 0.3]]
-const COLORS = ['#c7d2fe', '#93c5fd', '#60a5fa', '#3b82f6', '#2563eb', '#1d4ed8', '#0b1f4d']
+const COLORS = ['#56678c', '#fbeac0', '#f6d48f', '#e7bd65', '#d4a13f', '#b8842c', '#96651a']
 
 function calculate(income, salaried, tds) {
   const taxable = Math.max(0, income - (salaried ? 75000 : 0))
@@ -56,6 +54,13 @@ function DirectTax() {
   const [salaried, setSalaried] = useState(true)
   const [tds, setTds] = useState(0)
   const [active, setActive] = useState(0)
+  const navigate = useNavigate()
+
+  // Home page par jaakar contact section tak scroll (Book A Call jaisa)
+  const goContact = () => {
+    navigate('/')
+    setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 400)
+  }
 
   const { taxable, total, parts, relief, balance } = calculate(income, salaried, tds)
   const due = balance >= 10000
@@ -66,7 +71,8 @@ function DirectTax() {
   return (
     <div className="dt">
       <header className="dt-hero">
-        <h1>Know your tax before the taxman tells you</h1>
+        <span className="dt-kicker">Tax Services</span>
+        <h1>Know your tax before the <em>taxman</em> tells you</h1>
         <p>Income tax returns, planning, TDS and notice support.</p>
 
         <div className="dt-calc">
@@ -136,7 +142,7 @@ function DirectTax() {
             <h3>{title}</h3>
             <p>{text}</p>
             <ul>{points.map((p) => <li key={p}>{p}</li>)}</ul>
-            <a href={CONTACT} className="dt-btn">Talk to us about this</a>
+            <button type="button" className="dt-btn" onClick={goContact}>Talk to us about this</button>
           </div>
         </div>
       </section>
@@ -160,8 +166,8 @@ function DirectTax() {
 
       <section className="dt-cta">
         <h2>Got a tax notice or a question?</h2>
-        <a href={CONTACT} className="dt-btn">Book a consultation</a>
-        <a href="#/services" className="dt-link">View all services</a>
+        <button type="button" className="dt-btn" onClick={goContact}>Book a consultation</button>
+        <Link to="/services" className="dt-link">View all services</Link>
       </section>
     </div>
   )

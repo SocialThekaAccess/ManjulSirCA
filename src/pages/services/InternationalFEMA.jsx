@@ -1,3 +1,4 @@
+import { Link, useNavigate } from 'react-router-dom'
 import './InternationalFEMA.css'
 
 const services = [
@@ -13,10 +14,10 @@ const services = [
 
 // General due dates under FEMA. Confirm for your case before publishing.
 const deadlines = [
-  ['FC-GPR', 'Shares issued to a foreign investor', 'Within 30 days of allotment'],
-  ['FC-TRS', 'Shares transferred between resident and non-resident', 'Within 60 days'],
-  ['FLA return', 'Companies and LLPs with foreign assets or liabilities', '15 July every year'],
-  ['APR', 'Indian entities with overseas direct investment', '31 December every year'],
+  ['FC-GPR', 'Shares issued to a foreign investor', '30', 'days of allotment'],
+  ['FC-TRS', 'Shares transferred between resident and non-resident', '60', 'days limit'],
+  ['FLA return', 'Companies and LLPs with foreign assets or liabilities', '15', 'July, yearly'],
+  ['APR', 'Indian entities with overseas direct investment', '31', 'Dec, yearly'],
 ]
 
 const steps = [
@@ -32,27 +33,43 @@ const faqs = [
 ]
 
 function InternationalFEMA() {
+  const navigate = useNavigate()
+
+  // Home page par jaakar contact section tak scroll (Book A Call jaisa)
+  const goContact = () => {
+    navigate('/')
+    setTimeout(() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }), 400)
+  }
+
   return (
     <div className="international-fema">
       <header className="fema-hero">
         <div className="fema-wrap fema-hero-grid">
           <div>
-            <h1>International tax and FEMA, handled before the bank asks</h1>
+            <span className="fema-kicker">International &amp; FEMA</span>
+            <h1>International tax and FEMA, handled <em>before the bank asks</em></h1>
             <p>Paying abroad, raising foreign investment or managing NRI income? We get the certificates, RBI filings and tax position right.</p>
             <div className="fema-actions">
-              <a href="#contact" className="fema-btn primary">Book a consultation</a>
-              <a href="#/services" className="fema-btn">View all services</a>
+              <button type="button" className="fema-btn primary" onClick={goContact}>Book a consultation</button>
+              <Link to="/services" className="fema-btn">View all services</Link>
             </div>
           </div>
-          <aside className="fema-ledger">
+          <aside className="fema-timeline">
             <h2>RBI filing dates to remember</h2>
-            {deadlines.map(([form, who, when]) => (
-              <div className="fema-row" key={form}>
-                <strong>{form}</strong>
-                <span>{who}</span>
-                <em>{when}</em>
-              </div>
-            ))}
+            <ol>
+              {deadlines.map(([form, who, num, unit]) => (
+                <li key={form}>
+                  <div className="fema-when">
+                    <strong>{num}</strong>
+                    <span>{unit}</span>
+                  </div>
+                  <div className="fema-what">
+                    <h3>{form}</h3>
+                    <p>{who}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </aside>
         </div>
       </header>
@@ -96,7 +113,7 @@ function InternationalFEMA() {
       <section className="fema-wrap fema-cta">
         <h2>Have a cross-border transaction coming up?</h2>
         <p>Talk to us before you send or receive the money.</p>
-        <a href="#contact" className="fema-btn light">Book a consultation</a>
+        <button type="button" className="fema-btn primary" onClick={goContact}>Book a consultation</button>
       </section>
     </div>
   )

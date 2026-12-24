@@ -61,3 +61,33 @@
   .ap-cta { padding: 28px 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .ap-cards article, .ap a.ap-btn { transition: none; } }
+/* ===== Navy + gold theme (GST aur Direct Tax jaisa) ===== */
+main:has(.ap) { padding-top: 0 !important; }
+.ap .ap-hero { padding: 130px 0 72px; color: #0b1d3a; background: radial-gradient(ellipse at 0 0, #0b1d3a 0 90px, #d4ab5c 92px 104px, transparent 106px),
+  radial-gradient(ellipse at 100% 100%, #0b1d3a 0 110px, #d4ab5c 112px 124px, transparent 126px), #fbf7f0; }
+.ap-kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: #a97f2c; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+.ap-kicker::before { content: ''; width: 56px; height: 2px; background: #d4ab5c; }
+.ap .ap-hero h1 { color: #0b1d3a; font-size: clamp(2rem, 4.2vw, 3.4rem); }
+.ap-hero h1 em { font-style: normal; color: #c2933f; }
+.ap .ap-hero p { color: #56616b; }
+.ap .ap-report { background: linear-gradient(150deg, #122a52, #081530); color: #fff; border: 1px solid #d4ab5c; transform: none; box-shadow: 0 18px 40px rgba(11, 29, 58, 0.22); }
+.ap-report li { border-color: #3b4d73; }
+.ap-report li::before { color: #f1cd88; }
+.ap .ap-btn { font-family: inherit; font-size: 1rem; line-height: 1.4; cursor: pointer; }
+.ap button.ap-btn, .ap a.ap-btn, .ap .ap-hero a.ap-btn:not(.ghost), .ap .ap-cta a.ap-btn:not(.ghost) { display: inline-block; padding: 14px 28px; border: 2px solid #dcae58; border-radius: 50px; background: linear-gradient(135deg, #f6d48f, #dcae58); color: #0b1d3a; font-weight: 800; text-decoration: none; }
+.ap .ap-hero a.ap-btn.ghost { background: transparent; border-color: #0b1d3a; color: #0b1d3a; }
+.ap .ap-cta a.ap-btn.ghost { background: transparent; color: #fff; border-color: #d4ab5c; }
+.ap-section:nth-of-type(odd) { background: #fbf8f2; }
+.ap-cards article { border-color: #eadfc6; border-top: 5px solid #d4ab5c; }
+.ap-cards article:hover { border-color: #d4ab5c; box-shadow: 0 20px 38px rgba(11, 29, 58, 0.16); }
+.ap-cards span { background: #fbf1da; color: #7a571a; }
+.ap .ap-dark { background: #0b1d3a; }
+.ap-steps li { border-color: #d4ab5c; }
+.ap-steps li::before { color: #f1cd88; }
+.ap .ap-steps p { color: #c3cde3; }
+.ap-clients div { border-color: #eadfc6; }
+.ap-cta { background: linear-gradient(150deg, #122a52, #081530); border: 1px solid #d4ab5c; }
+@media (max-width: 720px) {
+  .ap .ap-hero { padding: 84px 0 48px; background: #fbf7f0; }
+  .ap-section { padding: 56px 0; }
+}

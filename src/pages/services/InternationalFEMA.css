@@ -1,11 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
+/* Navbar ke neeche ka white gap hatane ke liye */
+main:has(.international-fema) { padding-top: 0 !important; }
+
 .international-fema {
-  --navy: #0b1f4d;
-  --blue: #1d4ed8;
-  --text: #4b5568;
-  --line: #dbe2f0;
-  --tint: #f3f6fc;
+  --navy: #0b1d3a;
+  --gold: #d4ab5c;
+  --gold-dark: #8a6420;
+  --text: #56616b;
+  --line: #eadfc6;
+  --tint: #fbf7f0;
   background: #fff;
   color: var(--text);
   font-family: 'Montserrat', system-ui, sans-serif;
@@ -26,66 +30,80 @@
 .international-fema p { margin: 0; }
 .fema-wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
 .fema-section { padding-block: 80px; }
-.international-fema .fema-section > h2 { font-size: 2rem; margin-bottom: 36px; }
+.international-fema .fema-section > h2 { font-size: 2rem; font-weight: 800; margin-bottom: 36px; }
 
-.fema-hero { background: var(--tint); padding: 150px 0 80px; border-bottom: 1px solid var(--line); }
-.fema-hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
-.international-fema .fema-hero h1 { font-size: clamp(2.1rem, 4vw, 3.2rem); font-weight: 800; }
-.international-fema .fema-hero p { margin: 22px 0 32px; font-size: 1.1rem; max-width: 34rem; }
+/* Hero */
+.fema-hero { background: var(--tint); padding: 128px 0 72px; }
+.fema-hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+.fema-kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; color: var(--gold-dark); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+.fema-kicker::before { content: ''; width: 56px; height: 2px; background: var(--gold); }
+.international-fema .fema-hero h1 { font-size: clamp(2rem, 3.4vw, 2.85rem); font-weight: 800; }
+.fema-hero h1 em { font-style: normal; color: #c2933f; }
+.international-fema .fema-hero p { margin: 18px 0 28px; font-size: 1rem; max-width: 34rem; }
 .fema-actions { display: flex; flex-wrap: wrap; gap: 14px; }
 
-.international-fema a.fema-btn {
+/* Buttons */
+.international-fema .fema-btn {
   display: inline-block;
-  padding: 14px 28px;
+  padding: 13px 26px;
   border: 2px solid var(--navy);
-  border-radius: 8px;
+  border-radius: 50px;
+  background: transparent;
   color: var(--navy);
-  font-weight: 700;
-  text-decoration: none;
+  font: 700 1rem 'Montserrat', system-ui, sans-serif;
   text-align: center;
+  text-decoration: none;
+  cursor: pointer;
 }
-.international-fema a.fema-btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
-.international-fema a.fema-btn.light { background: #fff; border-color: #fff; color: var(--navy); }
-.international-fema a.fema-btn:hover { box-shadow: 0 8px 20px rgba(11, 31, 77, 0.25); }
-.international-fema :is(a, summary):focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+.international-fema .fema-btn.primary { background: linear-gradient(135deg, #f6d48f, #dcae58); border-color: #dcae58; }
+.international-fema .fema-btn:hover { box-shadow: 0 8px 20px rgba(11, 29, 58, 0.22); }
+.international-fema :is(a, button, summary):focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
 
-.fema-ledger { background: #fff; border-top: 6px solid var(--navy); padding: 28px; box-shadow: 0 20px 50px rgba(11, 31, 77, 0.1); }
-.international-fema .fema-ledger h2 { font-size: 1.15rem; margin-bottom: 10px; }
-.fema-row { display: grid; grid-template-columns: 90px 1fr; column-gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); font-size: 0.88rem; }
-.fema-row strong { color: var(--navy); grid-row: span 2; }
-.fema-row em { font-style: normal; font-weight: 700; color: var(--blue); }
+/* RBI dates timeline */
+.international-fema .fema-timeline h2 { font-size: 1.15rem; font-weight: 800; margin-bottom: 22px; }
+.fema-timeline ol { list-style: none; margin: 0; padding: 0; }
+.fema-timeline li { position: relative; display: grid; grid-template-columns: 96px 1fr; gap: 44px; padding-bottom: 26px; animation: fema-in 0.6s ease-out both; }
+.fema-timeline li:nth-child(2) { animation-delay: 0.2s; }
+.fema-timeline li:nth-child(3) { animation-delay: 0.4s; }
+.fema-timeline li:nth-child(4) { animation-delay: 0.6s; }
+.fema-timeline li:last-child { padding-bottom: 0; }
+.fema-timeline li::before { content: ''; position: absolute; left: 111px; top: 10px; width: 14px; height: 14px; border: 3px solid var(--gold); border-radius: 50%; background: var(--navy); }
+.fema-timeline li:not(:last-child)::after { content: ''; position: absolute; left: 117px; top: 28px; bottom: -6px; width: 2px; background: var(--line); }
+.fema-when { text-align: right; }
+.fema-when strong { display: block; color: #c2933f; font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.fema-when span { display: block; margin-top: 4px; color: var(--navy); font-size: 0.7rem; font-weight: 600; line-height: 1.35; }
+.international-fema .fema-what h3 { font-size: 1.05rem; margin: 4px 0; }
+.international-fema .fema-hero .fema-what p { margin: 0; font-size: 0.85rem; line-height: 1.5; }
+@keyframes fema-in { from { opacity: 0; translate: 24px 0; } }
+@media (prefers-reduced-motion: reduce) { .fema-timeline li { animation: none; } }
 
-.fema-services { display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
-.fema-services article { padding: 26px 0; border-top: 2px solid var(--line); }
+/* Services */
+.fema-services { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.fema-services article { padding: 24px; border: 1px solid var(--line); border-top: 5px solid var(--gold); border-radius: 18px; box-shadow: 0 10px 24px rgba(11, 29, 58, 0.07); }
 .international-fema h3 { font-size: 1.1rem; margin-bottom: 8px; }
 
+/* Steps */
 .fema-band { background: var(--tint); }
 .fema-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; list-style: none; padding: 0; margin: 0; counter-reset: step; }
 .fema-steps li { counter-increment: step; }
-.fema-steps li::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; }
+.fema-steps li::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 18px; border: 2px solid var(--gold); border-radius: 50%; background: var(--navy); color: #f1cd88; font-weight: 700; }
 
+/* FAQ */
 .fema-faq { max-width: 860px; }
 .fema-faq details { border-bottom: 1px solid var(--line); padding: 20px 0; }
 .fema-faq summary { cursor: pointer; font-weight: 700; color: var(--navy); }
 .international-fema .fema-faq details p { margin-top: 12px; }
 
-.fema-cta { background: var(--navy); border-radius: 16px; padding-block: 56px; margin-bottom: 80px; text-align: center; }
+/* CTA */
+.fema-cta { margin-bottom: 80px; padding-block: 56px; border: 1px solid var(--gold); border-radius: 16px; background: linear-gradient(150deg, #122a52, #081530); text-align: center; }
 .international-fema .fema-cta h2 { color: #fff; font-size: 1.8rem; }
 .international-fema .fema-cta p { color: #cdd7ee; margin: 14px 0 28px; }
 
-/* Hero: compact, navy */
-.international-fema .fema-hero { background: radial-gradient(circle at 85% 20%, #1c3f94 0%, var(--navy) 60%); padding: 40px 0 48px; border: 0; }
-.international-fema .fema-hero-grid { gap: 48px; }
-.international-fema .fema-hero h1 { color: #fff; font-size: clamp(2rem, 3.2vw, 2.75rem); }
-.international-fema .fema-hero p { color: #cdd7ee; font-size: 1rem; margin: 16px 0 26px; }
-.international-fema .fema-hero a.fema-btn { border-color: #fff; color: #fff; padding: 12px 22px; }
-.international-fema .fema-hero a.fema-btn.primary { background: #fff; color: var(--navy); }
-.international-fema .fema-ledger { border: 0; border-radius: 16px; padding: 22px 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
-.international-fema .fema-row { padding: 10px 0; font-size: 0.8rem; line-height: 1.5; }
-
 @media (max-width: 800px) {
-  .international-fema .fema-hero { padding: 32px 0 40px; }
+  .fema-hero { padding: 90px 0 40px; }
   .fema-hero-grid, .fema-services, .fema-steps { grid-template-columns: 1fr; }
+  .fema-hero-grid { gap: 36px; }
+  .fema-kicker::before { width: 36px; }
   .fema-section { padding-block: 56px; }
-  .fema-cta { border-radius: 0; margin-bottom: 0; }
+  .fema-cta { margin: 0 16px 40px; }
 }

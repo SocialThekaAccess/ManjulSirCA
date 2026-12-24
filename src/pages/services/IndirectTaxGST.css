@@ -1,33 +1,55 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-.gst { --blue: #1d4ed8; --deep: #102a83; --ink: #111718; --mute: #56616b; --tint: #f3f6ff; --line: #d9e2fb;
+.gst { --blue: #0b1d3a; --deep: #0b1a36; --ink: #111718; --mute: #56616b; --tint: #fbf6ec; --line: #eadfc6;
   background: #fff; color: var(--ink); font-family: 'Montserrat', system-ui, sans-serif; text-align: left; line-height: 1.5; padding-bottom: 80px; }
 .gst * { box-sizing: border-box; }
 .gst h1, .gst h2, .gst h3 { font-family: inherit; color: inherit; margin: 0; line-height: 1.25; }
 .gst p { margin: 0; }
 .gst button, .gst input { font-family: inherit; }
-.gst :focus-visible { outline: 3px solid #7ea2ff; outline-offset: 3px; }
+.gst :focus-visible { outline: 3px solid #d4ab5c; outline-offset: 3px; }
 .gst-wrap { width: calc(100% - 32px); max-width: 960px; margin-left: auto; margin-right: auto; }
 
-.gst-hero { text-align: center; padding: 16px 16px 24px; }
-.gst-hero h1 { font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 800; margin-bottom: 8px; }
+.gst-top { position: relative; overflow: hidden; padding: 16px 16px 32px;
+  background: radial-gradient(ellipse at 0 0, #0b1d3a 0 90px, #d4ab5c 92px 104px, transparent 106px),
+    radial-gradient(ellipse at 100% 100%, #0b1d3a 0 110px, #d4ab5c 112px 124px, transparent 126px), #fbf7f0; }
+.gst-top::after { content: 'GST'; position: absolute; top: 90px; right: 24px; font-size: 6rem; font-weight: 800; color: rgba(11, 29, 58, 0.06); pointer-events: none; }
+.gst-hero { text-align: center; margin-bottom: 28px; }
+.gst-hero h1 { font-size: clamp(1.9rem, 4.2vw, 3.4rem); font-weight: 800; color: var(--blue); margin-bottom: 8px; }
+.gst-hero em { font-style: normal; color: #c2933f; }
 .gst-hero p { color: var(--mute); }
+.gst-hero .gst-kicker { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 8px; color: #a97f2c; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+.gst-kicker::before, .gst-kicker::after { content: ''; width: 70px; height: 2px; background: #d4ab5c; }
+.gst-ico { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 
-.gst-calc { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: 0 20px 50px rgba(29, 78, 216, 0.12); }
-.gst-form { display: grid; gap: 14px; padding: 24px; }
-.gst-form h2 { font-size: 1.15rem; font-weight: 800; }
+.gst-calc { position: relative; z-index: 1; display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1fr); gap: 24px; max-width: 1160px; margin: 0 auto; }
+.gst-art { width: 100%; align-self: center; }
+.gst-form, .gst-bill { border-radius: 24px; padding: 28px; border: 1px solid #e6c27a; box-shadow: 0 18px 40px rgba(11, 29, 58, 0.14); }
+.gst-form { display: grid; gap: 14px; align-content: start; background: #fffdf9; }
+.gst-bill { display: flex; flex-direction: column; background: linear-gradient(150deg, #122a52, #081530); color: #fff; }
+.gst-head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+.gst-head > span { width: 56px; height: 56px; flex-shrink: 0; display: grid; place-items: center; border-radius: 14px; background: #0b1d3a; border: 1px solid #54627f; color: #f1cd88; font-size: 1.5rem; }
+.gst-head h2 { font-size: 1.2rem; font-weight: 800; }
+.gst .gst-head p { font-size: 0.82rem; opacity: 0.75; }
 .gst-form label { display: grid; gap: 6px; font-weight: 600; }
-.gst-form input { width: 100%; padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; font-size: 1.2rem; font-weight: 700; }
-.gst-chips { display: flex; gap: 6px; background: var(--tint); padding: 5px; border-radius: 40px; }
-.gst-chips button { flex: 1; border: 0; border-radius: 40px; padding: 9px; background: transparent; color: var(--ink); font-weight: 700; cursor: pointer; }
-.gst-chips button[aria-pressed='true'] { background: var(--blue); color: #fff; }
-.gst-bill { background: var(--deep); color: #fff; padding: 28px; display: flex; flex-direction: column; justify-content: center; }
-.gst-bill h3 { font-size: 1rem; margin-bottom: 12px; }
-.gst-bill div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 0; border-top: 1px dashed #5670c4; }
-.gst-bill .gst-total { border-top: 2px solid #fff; font-size: 1.4rem; font-weight: 800; }
+.gst-form input { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 1.15rem; font-weight: 700; }
+.gst-chips { display: flex; gap: 10px; }
+.gst-chips button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 8px; background: #fff; color: var(--ink); font-weight: 700; cursor: pointer; }
+.gst-chips button[aria-pressed='true'] { background: var(--blue); border-color: var(--blue); color: #fff; }
+.gst-go { display: flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 14px; padding: 14px; background: linear-gradient(135deg, #f6d48f, #dcae58); color: #0b1d3a; font-weight: 800; font-size: 1rem; cursor: pointer; }
+.gst-row, .gst-total { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.gst-row { padding: 18px 0; border-bottom: 1px dashed #3b4d73; }
+.gst-total { margin-top: auto; padding: 20px; border: 2px solid #d4ab5c; border-radius: 16px; font-weight: 800; font-size: 1.05rem; }
+.gst-total span { display: flex; align-items: center; gap: 10px; }
+.gst-total .gst-ico, .gst-total b { color: #f1cd88; }
+.gst-total .gst-ico { font-size: 1.8rem; }
+.gst-total b { font-size: 1.6rem; }
+.gst .gst-trust { position: relative; z-index: 1; display: flex; justify-content: center; flex-wrap: wrap; list-style: none; margin: 28px 0 0; padding: 0; font-weight: 600; font-size: 0.9rem; }
+.gst-trust li { display: flex; align-items: center; gap: 10px; padding: 6px 32px; border-left: 1px solid #d4ab5c; }
+.gst-trust li:first-child { border-left: 0; }
+.gst-trust .gst-ico { font-size: 1.4rem; color: #0b1d3a; }
 
 .gst .gst-alert { margin: 24px auto 0; text-align: center; border: 1px solid var(--line); background: var(--tint); border-left: 4px solid var(--blue); border-radius: 10px; padding: 16px 20px; font-weight: 600; }
-.gst-alert a { color: var(--blue); font-weight: 800; margin-left: 6px; }
+.gst-alert button { border: 0; background: none; padding: 0; color: #96702a; font-weight: 800; font-size: inherit; text-decoration: underline; cursor: pointer; margin-left: 6px; }
 
 .gst-section { padding-top: 72px; }
 .gst-section > h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; margin-bottom: 28px; text-align: center; }
@@ -50,14 +72,26 @@
 .gst-cta { margin-top: 72px; text-align: center; background: var(--tint); border-radius: 24px; padding: 48px 24px; }
 .gst-cta h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: 800; margin-bottom: 10px; }
 .gst-cta p { color: var(--mute); margin-bottom: 24px; }
-.gst a.gst-btn { display: inline-block; margin: 6px; padding: 13px 28px; border-radius: 40px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; }
-.gst a.gst-btn-line { background: transparent; color: var(--blue); }
+.gst .gst-btn { font-size: 1rem; cursor: pointer; display: inline-block; margin: 6px; padding: 13px 28px; border-radius: 40px; border: 2px solid var(--blue); background: var(--blue); color: #fff; font-weight: 700; text-decoration: none; }
+.gst .gst-btn-line { background: transparent; color: var(--blue); }
 
 @media (max-width: 800px) {
-  .gst-calc { grid-template-columns: 1fr; }
   .gst-grid { grid-template-columns: 1fr; }
 }
 
 .gst-grid ul { list-style: none; padding: 0; margin: 18px 0 0; font-size: 0.85rem; font-weight: 600; }
 .gst-grid li { padding: 10px 0; border-top: 1px solid var(--line); }
-.gst-grid article:first-child li { border-color: #5b80ea; }
+.gst-grid article:first-child li { border-color: #2f4670; }
+@media (max-width: 1000px) {
+  .gst-calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .gst-art, .gst-top::after { display: none; }
+}
+@media (max-width: 720px) {
+  .gst-top { padding-top: 0; background: #fbf7f0; }
+  .gst-calc { grid-template-columns: minmax(0, 1fr); }
+  .gst-form, .gst-bill { padding: 20px 16px; }
+  .gst-chips { gap: 8px; }
+  .gst-chips button { font-size: 0.82rem; }
+  .gst-kicker::before, .gst-kicker::after { width: 36px; }
+  .gst-trust li { width: 100%; justify-content: center; border-left: 0; }
+}
