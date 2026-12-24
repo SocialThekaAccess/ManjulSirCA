@@ -102,12 +102,12 @@ function Navbar({ path = window.location.pathname }) {
   return (
     <>
     {fade === 1 && !peek && !isMenuOpen && (
-      <button type="button" className="nav-peek" aria-label="Show navigation" onClick={() => setPeek(true)}>
+      <button type="button" className={`nav-peek ${isAbout ? 'on-about' : ''}`} aria-label="Show navigation" onClick={() => setPeek(true)}>
         <span></span><span></span><span></span>
       </button>
     )}
     <nav
-      className={`navbar ${fade === 1 && !isMenuOpen && !peek ? 'hidden' : ''}`}
+      className={`navbar ${isAbout ? 'on-about' : ''} ${fade === 1 && !isMenuOpen && !peek ? 'hidden' : ''}`}
       style={{ '--fade': isMenuOpen || peek ? 0 : fade }}
     >
       <div className="navbar-container">
