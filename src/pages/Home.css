@@ -602,3 +602,107 @@ body { margin: 0; background: #fff; }
 .home .contact .perks li::before { background-color: #061a40; color: #e6c27a; }
 .home .contact .tags span { border-color: #d4ab5c; color: #061a40; }
 .home .contact .tags span:hover { background: #061a40; color: #e6c27a; }
+
+/* ===== MOBILE RESPONSIVE STYLING ===== */
+@media (max-width: 900px) {
+  .home section { padding: 48px 20px; }
+  .home .hero {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: auto;
+    padding: 100px 20px 48px;
+    text-align: center;
+  }
+  .home .hero h1 { font-size: 1.75rem; }
+  .home .hero .lead { margin: 0 auto; max-width: 90%; }
+  .home .hero .actions { 
+    flex-direction: column; 
+    width: 100%; 
+    max-width: 320px; 
+    margin: 28px auto 0;
+  }
+  .home .hero .btn { width: 100%; text-align: center; }
+  .hero-photo { 
+    max-width: 240px; 
+    margin: 0 auto;
+    aspect-ratio: 3 / 4;
+  }
+  .hero-photo::after { font-size: 0.85rem; padding: 10px; }
+  
+  .home .journey { 
+    grid-template-columns: 1fr; 
+    gap: 32px; 
+    padding: 48px 20px;
+  }
+  .journey-side { position: static; }
+  .journey-side h2 { font-size: 1.5rem; text-align: center; }
+  .journey-side .btn { display: block; width: fit-content; margin: 0 auto; }
+  
+  .journey ol { gap: 28px; }
+  .journey li { 
+    position: static;
+    min-height: auto;
+    padding: 24px;
+  }
+  .journey-image { 
+    position: static;
+    width: 100%;
+    max-width: 180px;
+    height: 150px;
+    margin: 0 auto 20px;
+    transform: rotate(0deg);
+  }
+  
+  .home .contact { padding: 48px 20px; }
+  .home .contact h2 { font-size: 1.6rem; }
+  .form { 
+    grid-template-columns: 1fr;
+    padding: 24px 18px;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home section { padding: 40px 16px; }
+  .home .hero { 
+    padding: 90px 16px 40px;
+    gap: 28px;
+  }
+  .home .hero h1 { font-size: 1.5rem; line-height: 1.25; }
+  .home .hero .role { font-size: 0.7rem; padding: 5px 12px; }
+  .home .hero .lead { font-size: 0.9rem; }
+  .home .hero .btn { font-size: 0.85rem; padding: 11px 20px; }
+  .home .hero .actions { max-width: 280px; }
+  .hero-photo { max-width: 200px; }
+  
+  .home h2 { font-size: 1.35rem; margin-bottom: 20px; }
+  .home h3 { font-size: 1rem; }
+  
+  .home .services { padding: 40px 16px; }
+  .home .services .sub { font-size: 0.9rem; }
+  .home .services li p { font-size: 0.85rem; }
+  
+  .journey-side h2 { font-size: 1.3rem; }
+  .journey li { padding: 20px; }
+  .home .journey h3 { font-size: 1.1rem; }
+  .journey li p { font-size: 0.88rem; margin-top: 10px; }
+  .journey-image { max-width: 150px; height: 130px; font-size: 3rem; }
+  
+  .home .contact { padding: 40px 16px; }
+  .home .contact h2 { font-size: 1.35rem; }
+  .home .contact p { font-size: 0.9rem; }
+  .form { padding: 20px 16px; }
+  .form label { font-size: 0.85rem; }
+  .form input, .form select, .form textarea { 
+    padding: 10px 13px; 
+    font-size: 0.88rem; 
+  }
+  .form .btn { padding: 11px 24px; font-size: 0.88rem; }
+}
+
+@media (max-width: 400px) {
+  .home .hero h1 { font-size: 1.35rem; }
+  .home .hero .lead { font-size: 0.85rem; }
+  .hero-photo { max-width: 180px; }
+  .journey-image { max-width: 130px; height: 120px; font-size: 2.5rem; }
+}
