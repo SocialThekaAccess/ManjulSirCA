@@ -633,21 +633,22 @@ main:not(:has(.hero)) {
   .navbar .navbar-cta { padding: 6px 12px; font-size: 0.75rem; }
 }
 
-/* About page: Show only hamburger from start */
+/* About page: Completely hide navbar, show only hamburger */
 .about-page .navbar {
-  background: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  margin: 0;
+  background: transparent;
   border: none;
   box-shadow: none;
   backdrop-filter: none;
+  pointer-events: none;
 }
 
 .about-page .navbar-container {
-  justify-content: flex-end;
-}
-
-.about-page .navbar .navbar-logo,
-.about-page .navbar .navbar-menu,
-.about-page .navbar .navbar-cta {
   display: none;
 }
 
@@ -668,6 +669,7 @@ main:not(:has(.hero)) {
   backdrop-filter: blur(10px);
   box-shadow: 0 8px 24px rgba(29, 78, 216, 0.25);
   transition: transform 0.2s, box-shadow 0.2s;
+  pointer-events: all;
 }
 
 .about-page .navbar .hamburger:hover {
@@ -691,6 +693,7 @@ main:not(:has(.hero)) {
   left: 20px;
   max-width: 320px;
   margin: 0 auto;
+  pointer-events: all;
 }
 
 @media (max-width: 720px) {
