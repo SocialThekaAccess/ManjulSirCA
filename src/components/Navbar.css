@@ -633,84 +633,82 @@ main:not(:has(.hero)) {
   .navbar .navbar-cta { padding: 6px 12px; font-size: 0.75rem; }
 }
 
-/* About page: Hide navbar on scroll, show only hamburger */
+/* About page: Show only hamburger from start */
 .about-page .navbar {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  background: none;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
-.about-page .navbar.scrolled {
-  opacity: 0;
-  transform: translateY(-100%);
-  pointer-events: none;
+.about-page .navbar-container {
+  justify-content: flex-end;
 }
 
-.about-page .navbar.scrolled .hamburger {
-  opacity: 1;
-  pointer-events: all;
+.about-page .navbar .navbar-logo,
+.about-page .navbar .navbar-menu,
+.about-page .navbar .navbar-cta {
+  display: none;
 }
 
-/* Floating hamburger button for About page */
-.about-page .floating-menu-btn {
+.about-page .navbar .hamburger {
+  display: flex;
   position: fixed;
   top: 20px;
   right: 20px;
   z-index: 100;
   width: 48px;
   height: 48px;
-  display: none;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
   padding: 0;
+  justify-content: center;
+  align-items: center;
   border: 1.5px solid #1d4ed8;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(10px);
   box-shadow: 0 8px 24px rgba(29, 78, 216, 0.25);
-  cursor: pointer;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.about-page .floating-menu-btn.show {
-  display: flex;
-}
-
-.about-page .floating-menu-btn span {
-  width: 22px;
-  height: 2.5px;
-  border-radius: 3px;
-  background: #1d4ed8;
-  transition: 0.3s;
-}
-
-.about-page .floating-menu-btn.active span:nth-child(1) {
-  transform: translateY(7.5px) rotate(45deg);
-}
-
-.about-page .floating-menu-btn.active span:nth-child(2) {
-  opacity: 0;
-}
-
-.about-page .floating-menu-btn.active span:nth-child(3) {
-  transform: translateY(-7.5px) rotate(-45deg);
-}
-
-.about-page .floating-menu-btn:hover {
+.about-page .navbar .hamburger:hover {
   transform: scale(1.05);
   box-shadow: 0 12px 32px rgba(29, 78, 216, 0.35);
 }
 
+.about-page .navbar .hamburger span {
+  background: #1d4ed8;
+}
+
+.about-page .navbar .hamburger.active span {
+  background: #1d4ed8;
+}
+
+.about-page .navbar .navbar-menu.active {
+  display: flex;
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  left: 20px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
 @media (max-width: 720px) {
-  .about-page .floating-menu-btn {
+  .about-page .navbar .hamburger {
     width: 44px;
     height: 44px;
     top: 16px;
     right: 16px;
   }
   
-  .about-page .floating-menu-btn span {
-    width: 20px;
-    height: 2px;
+  .about-page .navbar .navbar-menu.active {
+    top: 70px;
+    right: 16px;
+    left: 16px;
   }
+}
+
+/* Remove old floating menu button styles */
+.about-page .floating-menu-btn {
+  display: none !important;
 }

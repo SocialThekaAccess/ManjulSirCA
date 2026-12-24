@@ -1,6 +1,5 @@
 import './About.css'
 import caImage from '../assets/CA image.avif'
-import { useState, useEffect } from 'react'
 
 const details = [
   ['Qualifications', ['Fellow Chartered Accountant (FCA), ICAI', 'Working Partner at M S Chambyal & Associates', 'Practicing since September 2018']],
@@ -77,45 +76,8 @@ function CompassArt() {
 }
 
 function About() {
-  const [showFloatingMenu, setShowFloatingMenu] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 100) {
-        setShowFloatingMenu(true)
-      } else {
-        setShowFloatingMenu(false)
-        setMenuOpen(false)
-      }
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const toggleMenu = () => {
-    setMenuOpen(!menuOpen)
-    // Toggle navbar menu
-    const navbarMenu = document.querySelector('.navbar-menu')
-    if (navbarMenu) {
-      navbarMenu.classList.toggle('active')
-    }
-  }
-
   return (
     <div className="about about-page">
-      {/* Floating Menu Button */}
-      <button 
-        className={`floating-menu-btn ${showFloatingMenu ? 'show' : ''} ${menuOpen ? 'active' : ''}`}
-        onClick={toggleMenu}
-        aria-label="Toggle menu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
       <section className="about-intro">
         <img
           className="about-photo"
