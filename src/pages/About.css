@@ -141,3 +141,10 @@ main:has(.about) { margin-top: 0; padding-top: 0 !important; }
   .vm-card { grid-template-columns: 80px minmax(0, 1fr); padding: 24px 20px; }
   .vm-card .vm-art { width: 80px; height: 100px; }
 }
+/* About photo bada */
+@media (min-width: 801px) {
+  .about .about-intro { grid-template-columns: clamp(300px, 34vw, 460px) minmax(0, 1fr); gap: 56px; align-items: start; padding-inline: max(24px, calc((100% - 1180px) / 2)); }
+}
+@media (max-width: 800px) {
+  .about .about-photo { max-width: 420px; }
+}
